@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Explore destinations — TripFlow</title>
+<meta name="description" content="Browse real destinations from around the world and find your next trip on TripFlow.">
+<link rel="preconnect" href="https://coresg-normal.trae.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#explore-grid">Skip to content</a>
+
+<!-- ============ Icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+    </symbol>
+    <symbol id="i-reels" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3 11 8.5M15 3l2.5 5.5"/><path d="M11 12.5v5l4.5-2.5z"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.5 3.5 2.5 10.2l7.1 2.4 2.4 7.1z"/><path d="M21.5 3.5 9.6 12.6"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>
+    </symbol>
+    <symbol id="i-plus-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/>
+    </symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.4 8.4 0 0 1-9.1 8.4L4 21l1.2-4.4A8.4 8.4 0 1 1 21 11.5z"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="TripFlow home">
+      <span class="brand__mark" aria-hidden="true"><svg><use href="#i-compass"/></svg></span>
+      <span class="brand__name">Trip<span>Flow</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__item" href="index.html"><svg aria-hidden="true"><use href="#i-home"/></svg><span class="nav__label">Home</span></a>
+      <a class="nav__item" href="explore.html" aria-current="page"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="nav__label">Explore</span></a>
+      <a class="nav__item" href="messages.html"><svg aria-hidden="true"><use href="#i-send"/></svg><span class="nav__label">Messages</span><span class="nav__badge" aria-label="3 unread messages">3</span></a>
+      <a class="nav__item" href="#" data-toast="No new notifications"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="nav__label">Notifications</span><span class="nav__badge" aria-label="5 new notifications">5</span></a>
+      <button class="nav__item" type="button" data-toast="Trip composer is coming soon"><svg aria-hidden="true"><use href="#i-plus-square"/></svg><span class="nav__label">Create</span></button>
+      <a class="nav__item" href="place.html"><svg aria-hidden="true"><use href="#i-menu"/></svg><span class="nav__label">Places</span></a>
+    </nav>
+    <div class="nav__spacer"></div>
+    <a class="nav__me" href="#" data-toast="Your profile is coming soon">
+      <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="26" height="26">
+      <span>You</span>
+    </a>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <a class="topbar__brand" href="index.html" aria-label="TripFlow home">
+        <span class="brand__mark" aria-hidden="true"><svg><use href="#i-compass"/></svg></span>
+        <span class="brand__name">Trip<span>Flow</span></span>
+      </a>
+      <form class="search" role="search" onsubmit="return false;">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="explore-search">Search destinations, creators or tags</label>
+        <input id="explore-search" type="search" placeholder="Search destinations, creators or tags" autocomplete="off">
+        <button class="search__clear" type="button" aria-label="Clear search"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </form>
+      <div class="topbar__actions">
+        <button class="icon-btn" type="button" data-toast="No new notifications" aria-label="Notifications"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        <button class="icon-btn" type="button" data-toast="Trip composer is coming soon" aria-label="Create a post"><svg aria-hidden="true"><use href="#i-plus-square"/></svg></button>
+      </div>
+    </header>
+
+    <section class="page-head">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>Curated for you</span>
+      <h1>Explore the world</h1>
+      <p>Real places shared by travellers. Tap any tile for photos, things to do, transport and a map.</p>
+    </section>
+
+    <div class="chips" role="group" aria-label="Filter destinations by category">
+      <button class="chip" type="button" data-category="all" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>All places</button>
+      <button class="chip" type="button" data-category="beach" aria-pressed="false">Beaches</button>
+      <button class="chip" type="button" data-category="mountain" aria-pressed="false">Mountains</button>
+      <button class="chip" type="button" data-category="culture" aria-pressed="false">Culture &amp; temples</button>
+      <button class="chip" type="button" data-category="city" aria-pressed="false">Cities</button>
+      <button class="chip" type="button" data-category="nature" aria-pressed="false">Nature</button>
+      <button class="chip" type="button" data-category="desert" aria-pressed="false">Desert</button>
+    </div>
+
+    <p class="sr-only" id="result-count" role="status" aria-live="polite">18 places to explore</p>
+
+    <div class="grid" id="explore-grid">
+
+      <a class="tile" href="blog.html?place=shwedagon-pagoda" data-category="culture city" data-keywords="golden temple myanmar yangon shwedagon culture city pagoda">
+        <img src="images/shwedagon-pagoda-1.jpg" alt="The golden Shwedagon Pagoda rising above the skyline of Yangon, Myanmar." loading="lazy" width="1280" height="822">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>24.1k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>812</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Shwedagon Pagoda</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Yangon, Myanmar</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=kyoto-forest-pagoda" data-category="nature mountain" data-keywords="kyoto pagoda forest japan autumn green nature mountain">
+        <img src="userimages/Frame%207.png" alt="A red-and-white tiered pagoda rising out of dense green forest in the Higashiyama hills, Kyoto." loading="lazy" width="254" height="213">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>18.4k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>540</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Kyoto Forest Pagoda</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Kyoto, Japan</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=great-wall-dawn" data-category="mountain history" data-keywords="china great wall mountains mist hiking history">
+        <img src="userimages/Frame%208.png" alt="The Great Wall of China snaking across forested ridges above a sea of cloud at dawn." loading="lazy" width="254" height="212">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>31.7k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>1.2k</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Great Wall at Dawn</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Huairou, China</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=hawa-mahal" data-category="city culture" data-keywords="india jaipur hawa mahal pink palace elephants city culture">
+        <img src="userimages/Frame%2010.png" alt="The pink facade of Hawa Mahal in Jaipur with decorated horses and auto-rickshaws passing in front." loading="lazy" width="254" height="212">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>12.9k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>430</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Hawa Mahal</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jaipur, India</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=tegallalang" data-category="nature" data-keywords="bali rice terraces green mist valley indonesia nature">
+        <img src="images/tegallalang-1.jpg" alt="Green terraced rice fields in the Tegallalang valley of Bali, Indonesia." loading="lazy" width="500" height="335">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>15.6k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>508</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Tegallalang Rice Terraces</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Bali, Indonesia</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=gyeongbokgung" data-category="culture" data-keywords="korea seoul gyeongbokgung palace hanbok history culture">
+        <img src="userimages/Frame%2012.png" alt="The stone terrace and twin-roofed throne hall of Gyeongbokgung Palace in Seoul, South Korea." loading="lazy" width="254" height="216">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>9.8k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>311</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Gyeongbokgung Palace</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Seoul, South Korea</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=wat-arun" data-category="culture" data-keywords="thailand bangkok wat arun temple river dusk culture">
+        <img src="userimages/Frame%2014.png" alt="Wat Arun's porcelain-encrusted prang catching the last pink light of dusk in Bangkok, Thailand." loading="lazy" width="254" height="217">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>21.3k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>744</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Wat Arun</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Bangkok, Thailand</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=mount-fuji" data-category="mountain" data-keywords="japan fuji mountain snow volcano landscape mountain">
+        <img src="userimages/Frame%2013.png" alt="Mount Fuji rising above a town under a heavy lenticular cloud." loading="lazy" width="254" height="217">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>27.5k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>960</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Mount Fuji</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Honshu, Japan</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=pamban-bridge" data-category="beach coast" data-keywords="india rameshwaram bridge sea turquoise boats beach coast">
+        <img src="images/pamban-bridge-1.jpg" alt="A train crossing the Pamban sea bridge near Rameshwaram, India." loading="lazy" width="1280" height="811">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>7.2k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>288</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Pamban Sea Bridge</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Rameshwaram, India</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=travel-journal" data-category="journal" data-keywords="memories polaroid photos journal travel keepsake scrapbook">
+        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=scattered%20polaroid%20travel%20photographs%20on%20white%20bed%20sheets%20warm%20flat%20lay%20travel%20journal&image_size=square_hd" alt="Polaroid travel photographs scattered on white bed sheets." loading="lazy" width="400" height="400">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>5.4k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>197</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Travel Journal</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>From the community</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=pura-ulun-danu-bratan" data-category="culture" data-keywords="bali temple lake bratan water temple bedugul culture">
+        <img src="images/pura-ulun-danu-bratan-1.jpg" alt="Pura Ulun Danu Bratan, a water temple on Lake Bratan in Bali, Indonesia." loading="lazy" width="1280" height="960">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>12.4k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>1.1k</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Pura Ulun Danu Bratan</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Bedugul, Bali</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=sakura-avenue" data-category="city nature" data-keywords="japan kyoto cherry blossom sakura avenue bus spring city">
+        <img src="images/sakura-avenue-2.jpg" alt="A cherry tree in full bloom above a carpet of pink moss in Kyoto, Japan." loading="lazy" width="1280" height="1920">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>16.8k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>622</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Sakura Avenue</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Kyoto, Japan</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=taj-mahal" data-category="culture wonder" data-keywords="india agra taj mahal mausoleum wonder dusk culture">
+        <img src="images/taj-mahal-1.jpg" alt="The white marble Taj Mahal in Agra, India." loading="lazy" width="1280" height="467">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>34.2k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>1.5k</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Taj Mahal</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Agra, India</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=meenakshi-temple" data-category="culture" data-keywords="india madurai meenakshi temple gopuram reflection pond culture">
+        <img src="images/meenakshi-temple-1.jpg" alt="An aerial view of Madurai with the Meenakshi Temple complex, India." loading="lazy" width="1280" height="419">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>6.9k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>243</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Meenakshi Temple</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Madurai, India</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=iguazu-falls" data-category="nature" data-keywords="iguazu falls waterfall jungle brazil argentina nature rainforest">
+        <img src="images/iguazu-falls-1.jpg" alt="An aerial view of the Iguazu Falls on the Argentina–Brazil border." loading="lazy" width="1280" height="789">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>19.7k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>655</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Iguazu Falls</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Misiones, Argentina</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=erg-chebbi" data-category="desert" data-keywords="morocco sahara desert dunes camel golden hour desert">
+        <img src="images/erg-chebbi-1.jpg" alt="Golden sand dunes at Erg Chebbi near Merzouga, Morocco." loading="lazy" width="1280" height="805">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>11.2k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>402</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Erg Chebbi Dunes</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Merzouga, Morocco</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=doi-inthanon-twin-pagodas" data-category="culture mountain" data-keywords="chiang mai thailand doi inthanon royal twin pagodas chedi garden mountain culture">
+        <img src="userimages/Frame%206.png" alt="The twin royal pagodas on Doi Inthanon standing above a landscaped garden at sunset, Chiang Mai." loading="lazy" width="253" height="213">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>14.3k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>517</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Doi Inthanon Twin Pagodas</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Chiang Mai, Thailand</span>
+        </span>
+      </a>
+
+      <a class="tile" href="blog.html?place=kerala-paddy-dawn" data-category="nature mountain" data-keywords="india kerala wayanad paddy fields palms western ghats dawn nature mountain">
+        <img src="userimages/Frame%209.png" alt="Misty dawn over the paddy fields of Wayanad, Kerala, with coconut palms and layered Western Ghats ridges behind." loading="lazy" width="253" height="216">
+        <span class="tile__stats"><span><svg aria-hidden="true"><use href="#i-heart"/></svg>8.6k</span><span><svg aria-hidden="true"><use href="#i-comment"/></svg>298</span></span>
+        <span class="tile__overlay">
+          <span class="tile__title">Kerala Paddy Fields</span>
+          <span class="tile__sub"><svg aria-hidden="true"><use href="#i-pin"/></svg>Wayanad, India</span>
+        </span>
+      </a>
+
+    </div>
+
+    <div class="empty" id="explore-empty">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <h3>No destinations match that search</h3>
+      <p>Try a different place, country or activity — or clear the filters to see everything again.</p>
+    </div>
+
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Primary mobile">
+  <ul>
+    <li><a href="index.html" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a></li>
+    <li><a href="explore.html" aria-current="page" aria-label="Explore"><svg aria-hidden="true"><use href="#i-search"/></svg></a></li>
+    <li><a href="#" aria-label="Create" data-toast="Trip composer is coming soon"><svg aria-hidden="true"><use href="#i-plus-square"/></svg></a></li>
+    <li><a href="#" aria-label="5 new notifications" data-toast="No new notifications"><svg aria-hidden="true"><use href="#i-heart"/></svg>
+      <span class="nav__badge" aria-hidden="true">5</span></a></li>
+    <li><a class="tabbar__me" href="#" aria-label="Your profile" data-toast="Your profile is coming soon">
+      <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="26" height="26"></a></li>
+  </ul>
+</nav>
+
+<script src="js/app.js"></script>
+</body>
+</html>

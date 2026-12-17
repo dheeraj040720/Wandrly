@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>TripFlow — Discover places worth the journey</title>
+<meta name="description" content="TripFlow is a social travel discovery feed. Follow creators, save trips and explore real places around the world.">
+<link rel="preconnect" href="https://coresg-normal.trae.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#feed">Skip to content</a>
+
+<!-- ============ Icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+    </symbol>
+    <symbol id="i-reels" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3 11 8.5M15 3l2.5 5.5"/><path d="M11 12.5v5l4.5-2.5z"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.5 3.5 2.5 10.2l7.1 2.4 2.4 7.1z"/><path d="M21.5 3.5 9.6 12.6"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>
+    </symbol>
+    <symbol id="i-plus-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/>
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/>
+    </symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.4 8.4 0 0 1-9.1 8.4L4 21l1.2-4.4A8.4 8.4 0 1 1 21 11.5z"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+    </symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.9 21.1 7.1 14.2l-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="TripFlow home">
+      <span class="brand__mark" aria-hidden="true"><svg><use href="#i-compass"/></svg></span>
+      <span class="brand__name">Trip<span>Flow</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__item" href="index.html" aria-current="page">
+        <svg aria-hidden="true"><use href="#i-home"/></svg><span class="nav__label">Home</span>
+      </a>
+      <a class="nav__item" href="explore.html">
+        <svg aria-hidden="true"><use href="#i-search"/></svg><span class="nav__label">Explore</span>
+      </a>
+      <a class="nav__item" href="messages.html">
+        <svg aria-hidden="true"><use href="#i-send"/></svg><span class="nav__label">Messages</span>
+        <span class="nav__badge" aria-label="3 unread messages">3</span>
+      </a>
+      <a class="nav__item" href="#" data-toast="No new notifications">
+        <svg aria-hidden="true"><use href="#i-heart"/></svg><span class="nav__label">Notifications</span>
+        <span class="nav__badge" aria-label="5 new notifications">5</span>
+      </a>
+      <button class="nav__item" type="button" data-toast="Trip composer is coming soon">
+        <svg aria-hidden="true"><use href="#i-plus-square"/></svg><span class="nav__label">Create</span>
+      </button>
+      <a class="nav__item" href="place.html">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg><span class="nav__label">Places</span>
+      </a>
+    </nav>
+
+    <div class="nav__spacer"></div>
+
+    <a class="nav__me" href="#" data-toast="Your profile is coming soon">
+      <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="26" height="26">
+      <span>You</span>
+    </a>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <a class="topbar__brand" href="index.html" aria-label="TripFlow home">
+        <span class="brand__mark" aria-hidden="true"><svg><use href="#i-compass"/></svg></span>
+        <span class="brand__name">Trip<span>Flow</span></span>
+      </a>
+
+      <form class="search" role="search" onsubmit="return false;">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="feed-search">Search destinations, creators or tags</label>
+        <input id="feed-search" type="search" placeholder="Search destinations, creators or tags" autocomplete="off">
+        <button class="search__clear" type="button" aria-label="Clear search"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </form>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" type="button" data-toast="No new notifications" aria-label="Notifications">
+          <svg aria-hidden="true"><use href="#i-heart"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-toast="Trip composer is coming soon" aria-label="Create a post">
+          <svg aria-hidden="true"><use href="#i-plus-square"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout" id="feed">
+
+      <!-- Feed column -->
+      <div class="layout__col">
+
+        <!-- Highlights -->
+        <section class="highlights" aria-label="Your travel highlights">
+          <button class="highlight" type="button" data-toast="Adding a highlight is coming soon">
+            <span class="highlight__ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=plus%20symbol%20on%20soft%20grey%20background%20minimal%20square&image_size=square" alt="" width="60" height="60"></span>
+            <span class="highlight__label">New</span>
+          </button>
+          <button class="highlight" type="button" data-toast="Opening Bali highlight">
+            <span class="highlight__ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Balinese%20temple%20on%20a%20lush%20green%20lake%20with%20mountains%20square%20crop&image_size=square" alt="" width="60" height="60"></span>
+            <span class="highlight__label">Bali</span>
+          </button>
+          <button class="highlight" type="button" data-toast="Opening Iceland highlight">
+            <span class="highlight__ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Iceland%20waterfall%20and%20black%20sand%20landscape%20dramatic%20square%20crop&image_size=square" alt="" width="60" height="60"></span>
+            <span class="highlight__label">Iceland</span>
+          </button>
+          <button class="highlight" type="button" data-toast="Opening Kyoto highlight">
+            <span class="highlight__ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Kyoto%20torii%20gate%20path%20with%20autumn%20leaves%20square%20crop&image_size=square" alt="" width="60" height="60"></span>
+            <span class="highlight__label">Kyoto</span>
+          </button>
+          <button class="highlight" type="button" data-toast="Opening Sahara highlight">
+            <span class="highlight__ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Sahara%20desert%20dunes%20at%20golden%20hour%20square%20crop&image_size=square" alt="" width="60" height="60"></span>
+            <span class="highlight__label">Sahara</span>
+          </button>
+          <button class="highlight" type="button" data-toast="Opening Santorini highlight">
+            <span class="highlight__ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Santorini%20white%20and%20blue%20domed%20houses%20over%20the%20sea%20square%20crop&image_size=square" alt="" width="60" height="60"></span>
+            <span class="highlight__label">Santorini</span>
+          </button>
+          <button class="highlight" type="button" data-toast="Opening Patagonia highlight">
+            <span class="highlight__ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Patagonia%20jagged%20granite%20peaks%20above%20a%20turquoise%20glacial%20lake%20square%20crop&image_size=square" alt="" width="60" height="60"></span>
+            <span class="highlight__label">Patagonia</span>
+          </button>
+        </section>
+
+        <!-- Post 1 -->
+        <article class="post">
+          <header class="post__head">
+            <a class="avatar-ring" href="#" data-toast="Opening TravelBlogger">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20smiling%20male%20travel%20blogger%20holding%20a%20camera%20outdoors%20square%20crop&image_size=square" alt="TravelBlogger profile photo" width="38" height="38">
+            </a>
+            <div class="post__meta">
+              <a class="post__author" href="#" data-toast="Opening TravelBlogger">TravelBlogger</a>
+              <span class="post__place">Lago di Braies, Italy</span>
+            </div>
+            <button class="icon-btn" type="button" aria-label="More options for this post" data-toast="Post options">
+              <svg aria-hidden="true"><use href="#i-dots"/></svg>
+            </button>
+          </header>
+
+          <div class="post__media">
+            <img src="userimages/Instagram%20post%20-%201.png"
+                 alt="Wooden rowboats moored at a jetty on the glassy turquoise water of an alpine lake beneath a sheer rock wall." width="630" height="788">
+            <span class="media__badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>Dolomites, Italy</span>
+            <span class="media__like-burst" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+            <button class="icon-btn media__save save-btn js-toggle" type="button" data-toggle-kind="save" aria-pressed="false" aria-label="Save post">
+              <svg aria-hidden="true"><use href="#i-bookmark"/></svg>
+            </button>
+          </div>
+
+          <div class="post__actions">
+            <button class="icon-btn like-btn js-toggle" type="button" data-toggle-kind="like" aria-pressed="false" aria-label="Like post">
+              <svg aria-hidden="true"><use href="#i-heart"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Comment on post" data-toast="Comments are coming soon">
+              <svg aria-hidden="true"><use href="#i-comment"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Share post" data-toast="Share sheet opened">
+              <svg aria-hidden="true"><use href="#i-share"/></svg>
+            </button>
+          </div>
+
+          <div class="post__body">
+            <p class="post__likes js-like-count" data-count="2841">2,841 likes</p>
+            <p class="post__caption">
+              <b>TravelBlogger</b>Rented a wooden boat on Lago di Braies before the mist lifted off the cliffs. That water really is that colour. <span class="post__tags">#lagodibraies #dolomites #boatingtime #alpinelakes</span>
+            </p>
+            <a class="post__comments" href="#" data-toast="Comments are coming soon">View all 132 comments</a>
+            <time class="post__time" datetime="2026-12-18T06:20">2 hours ago</time>
+
+            <div class="quick-comment">
+              <span class="avatar-ring avatar-ring--plain">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="30" height="30">
+              </span>
+              <label class="sr-only" for="c1">Add a comment</label>
+              <input id="c1" type="text" placeholder="Add a comment…" autocomplete="off">
+              <button class="quick-comment__send" type="button">Post</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="post">
+          <header class="post__head">
+            <a class="avatar-ring" href="#" data-toast="Opening TravelQueen">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20smiling%20young%20woman%20traveller%20wearing%20a%20sun%20hat%20outdoors%20square%20crop&image_size=square" alt="TravelQueen profile photo" width="38" height="38">
+            </a>
+            <div class="post__meta">
+              <a class="post__author" href="#" data-toast="Opening TravelQueen">TravelQueen</a>
+              <span class="post__place">Pura Ulun Danu Bratan, Bali</span>
+            </div>
+            <button class="icon-btn" type="button" aria-label="More options for this post" data-toast="Post options">
+              <svg aria-hidden="true"><use href="#i-dots"/></svg>
+            </button>
+          </header>
+
+          <div class="post__media">
+            <img src="userimages/Instagram%20post%20-%203.png"
+                 alt="The tiered meru tower of Pura Ulun Danu Beratan glowing at dusk and mirrored in the still lake beneath a starry sky." width="630" height="788">
+            <span class="media__badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>Bedugul, Bali</span>
+            <span class="media__like-burst" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+            <button class="icon-btn media__save save-btn js-toggle" type="button" data-toggle-kind="save" aria-pressed="false" aria-label="Save post">
+              <svg aria-hidden="true"><use href="#i-bookmark"/></svg>
+            </button>
+          </div>
+
+          <div class="post__actions">
+            <button class="icon-btn like-btn js-toggle" type="button" data-toggle-kind="like" aria-pressed="true" aria-label="Like post">
+              <svg aria-hidden="true"><use href="#i-heart"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Comment on post" data-toast="Comments are coming soon">
+              <svg aria-hidden="true"><use href="#i-comment"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Share post" data-toast="Share sheet opened">
+              <svg aria-hidden="true"><use href="#i-share"/></svg>
+            </button>
+          </div>
+
+          <div class="post__body">
+            <p class="post__likes js-like-count" data-count="9104">9,104 likes</p>
+            <p class="post__caption">
+              <b>TravelQueen</b><a href="place.html"><strong>Pura Ulun Danu Bratan</strong></a>: Bali's temple on the water — and the full guide with things to do, transport and a map is on TripFlow.
+            </p>
+            <a class="post__comments" href="place.html">Open the full destination guide</a>
+            <time class="post__time" datetime="2026-12-18T04:05">4 hours ago</time>
+
+            <div class="quick-comment">
+              <span class="avatar-ring avatar-ring--plain">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="30" height="30">
+              </span>
+              <label class="sr-only" for="c2">Add a comment</label>
+              <input id="c2" type="text" placeholder="Add a comment…" autocomplete="off">
+              <button class="quick-comment__send" type="button">Post</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="post">
+          <header class="post__head">
+            <a class="avatar-ring" href="#" data-toast="Opening _Solo_Man">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=moody%20low%20key%20portrait%20of%20a%20solo%20male%20traveller%20square%20crop&image_size=square" alt="_Solo_Man profile photo" width="38" height="38">
+            </a>
+            <div class="post__meta">
+              <a class="post__author" href="#" data-toast="Opening _Solo_Man">_Solo_Man</a>
+              <span class="post__place">Somewhere between flights</span>
+            </div>
+            <button class="icon-btn" type="button" aria-label="More options for this post" data-toast="Post options">
+              <svg aria-hidden="true"><use href="#i-dots"/></svg>
+            </button>
+          </header>
+
+          <div class="post__media">
+            <img src="userimages/Instagram%20post%20-%204.png"
+                 alt="Film prints of past trips scattered across a white bed sheet beside crossed denim legs." width="630" height="788">
+            <span class="media__like-burst" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+            <button class="icon-btn media__save save-btn js-toggle" type="button" data-toggle-kind="save" aria-pressed="false" aria-label="Save post">
+              <svg aria-hidden="true"><use href="#i-bookmark"/></svg>
+            </button>
+          </div>
+
+          <div class="post__actions">
+            <button class="icon-btn like-btn js-toggle" type="button" data-toggle-kind="like" aria-pressed="false" aria-label="Like post">
+              <svg aria-hidden="true"><use href="#i-heart"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Comment on post" data-toast="Comments are coming soon">
+              <svg aria-hidden="true"><use href="#i-comment"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Share post" data-toast="Share sheet opened">
+              <svg aria-hidden="true"><use href="#i-share"/></svg>
+            </button>
+          </div>
+
+          <div class="post__body">
+            <p class="post__likes js-like-count" data-count="1276">1,276 likes</p>
+            <p class="post__caption">
+              <b>_Solo_Man</b><span id="cap3" data-short="Had a lovely travel…" data-full="Had a lovely travel through three countries with nothing but a backpack, a film camera and a willingness to miss a train or two.">Had a lovely travel…</span><button class="post__more js-expand" type="button" data-target="cap3" aria-expanded="false">more</button>
+            </p>
+            <a class="post__comments" href="#" data-toast="Comments are coming soon">View all 48 comments</a>
+            <time class="post__time" datetime="2026-12-17T19:40">Yesterday</time>
+
+            <div class="quick-comment">
+              <span class="avatar-ring avatar-ring--plain">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="30" height="30">
+              </span>
+              <label class="sr-only" for="c3">Add a comment</label>
+              <input id="c3" type="text" placeholder="Add a comment…" autocomplete="off">
+              <button class="quick-comment__send" type="button">Post</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="post">
+          <header class="post__head">
+            <a class="avatar-ring" href="#" data-toast="Opening Travel_Dairies">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=minimal%20dark%20moody%20portrait%20of%20a%20traveller%20silhouette%20square%20crop&image_size=square" alt="Travel_Dairies profile photo" width="38" height="38">
+            </a>
+            <div class="post__meta">
+              <a class="post__author" href="#" data-toast="Opening Travel_Dairies">Travel_Dairies</a>
+              <span class="post__place">Rameshwaram, India</span>
+            </div>
+            <button class="icon-btn" type="button" aria-label="More options for this post" data-toast="Post options">
+              <svg aria-hidden="true"><use href="#i-dots"/></svg>
+            </button>
+          </header>
+
+          <div class="post__media">
+            <img src="userimages/Instagram%20post%20-%205.png"
+                 alt="The railway bridge to Rameshwaram running across shallow turquoise sea, with fishing boats and stilt nets on either side." width="630" height="788">
+            <span class="media__badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>Rameshwaram, India</span>
+            <span class="media__like-burst" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+            <button class="icon-btn media__save save-btn js-toggle" type="button" data-toggle-kind="save" aria-pressed="false" aria-label="Save post">
+              <svg aria-hidden="true"><use href="#i-bookmark"/></svg>
+            </button>
+          </div>
+
+          <div class="post__actions">
+            <button class="icon-btn like-btn js-toggle" type="button" data-toggle-kind="like" aria-pressed="false" aria-label="Like post">
+              <svg aria-hidden="true"><use href="#i-heart"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Comment on post" data-toast="Comments are coming soon">
+              <svg aria-hidden="true"><use href="#i-comment"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Share post" data-toast="Share sheet opened">
+              <svg aria-hidden="true"><use href="#i-share"/></svg>
+            </button>
+          </div>
+
+          <div class="post__body">
+            <p class="post__likes js-like-count" data-count="3550">3,550 likes</p>
+            <p class="post__caption">
+              <b>Travel_Dairies</b>Amazing view of the Rameshwaram railway bridge — <span class="post__tags">#indiarail #coastalline</span>
+            </p>
+            <a class="post__comments" href="#" data-toast="Comments are coming soon">View all 87 comments</a>
+            <time class="post__time" datetime="2026-12-16T09:10">2 days ago</time>
+
+            <div class="quick-comment">
+              <span class="avatar-ring avatar-ring--plain">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="30" height="30">
+              </span>
+              <label class="sr-only" for="c4">Add a comment</label>
+              <input id="c4" type="text" placeholder="Add a comment…" autocomplete="off">
+              <button class="quick-comment__send" type="button">Post</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 5 -->
+        <article class="post">
+          <header class="post__head">
+            <a class="avatar-ring" href="#" data-toast="Opening _Daisy_">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20cheerful%20woman%20traveller%20in%20a%20flower%20garden%20square%20crop&image_size=square" alt="_Daisy_ profile photo" width="38" height="38">
+            </a>
+            <div class="post__meta">
+              <a class="post__author" href="#" data-toast="Opening _Daisy_">_Daisy_</a>
+              <span class="post__place">Shillong, India</span>
+            </div>
+            <button class="icon-btn" type="button" aria-label="More options for this post" data-toast="Post options">
+              <svg aria-hidden="true"><use href="#i-dots"/></svg>
+            </button>
+          </header>
+
+          <div class="post__media">
+            <img src="userimages/Instagram%20post%20-%206.png"
+                 alt="A rainy street in Shillong with black-and-yellow taxis, umbrellas and a tangle of overhead wires." width="630" height="788">
+            <span class="media__badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>Shillong, India</span>
+            <span class="media__like-burst" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+            <button class="icon-btn media__save save-btn js-toggle" type="button" data-toggle-kind="save" aria-pressed="false" aria-label="Save post">
+              <svg aria-hidden="true"><use href="#i-bookmark"/></svg>
+            </button>
+          </div>
+
+          <div class="post__actions">
+            <button class="icon-btn like-btn js-toggle" type="button" data-toggle-kind="like" aria-pressed="false" aria-label="Like post">
+              <svg aria-hidden="true"><use href="#i-heart"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Comment on post" data-toast="Comments are coming soon">
+              <svg aria-hidden="true"><use href="#i-comment"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Share post" data-toast="Share sheet opened">
+              <svg aria-hidden="true"><use href="#i-share"/></svg>
+            </button>
+          </div>
+
+          <div class="post__body">
+            <p class="post__likes js-like-count" data-count="2043">2,043 likes</p>
+            <p class="post__caption">
+              <b>_Daisy_</b>Shillong, in the rain, exactly as it should be seen. <span class="post__tags">#shillong #meghalaya</span>
+            </p>
+            <a class="post__comments" href="#" data-toast="Comments are coming soon">View all 61 comments</a>
+            <time class="post__time" datetime="2026-12-15T15:25">3 days ago</time>
+
+            <div class="quick-comment">
+              <span class="avatar-ring avatar-ring--plain">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="30" height="30">
+              </span>
+              <label class="sr-only" for="c5">Add a comment</label>
+              <input id="c5" type="text" placeholder="Add a comment…" autocomplete="off">
+              <button class="quick-comment__send" type="button">Post</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Right rail -->
+      <aside class="aside" aria-label="Suggestions">
+        <div class="card">
+          <div class="card__head">
+            <span class="card__title">Suggested for you</span>
+            <a class="card__link" href="explore.html">See all</a>
+          </div>
+
+          <div class="suggest">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20smiling%20young%20woman%20traveller%20wearing%20a%20sun%20hat%20outdoors%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <div class="suggest__meta">
+              <div class="suggest__name">TravelQueen</div>
+              <div class="suggest__sub">Followed by Travel_Dairies</div>
+            </div>
+            <button class="btn btn--ghost btn--sm follow-btn js-toggle" type="button" data-toggle-kind="follow" data-label-on="Follow" data-label-off="Following" aria-pressed="false">
+              <span class="js-label">Follow</span>
+            </button>
+          </div>
+
+          <div class="suggest">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=moody%20low%20key%20portrait%20of%20a%20solo%20male%20traveller%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <div class="suggest__meta">
+              <div class="suggest__name">_Solo_Man</div>
+              <div class="suggest__sub">New to TripFlow</div>
+            </div>
+            <button class="btn btn--ghost btn--sm follow-btn js-toggle" type="button" data-toggle-kind="follow" data-label-on="Follow" data-label-off="Following" aria-pressed="false">
+              <span class="js-label">Follow</span>
+            </button>
+          </div>
+
+          <div class="suggest">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=minimal%20dark%20moody%20portrait%20of%20a%20traveller%20silhouette%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <div class="suggest__meta">
+              <div class="suggest__name">Travel_Dairies</div>
+              <div class="suggest__sub">Followed by _Daisy_</div>
+            </div>
+            <button class="btn btn--ghost btn--sm follow-btn js-toggle" type="button" data-toggle-kind="follow" data-label-on="Follow" data-label-off="Following" aria-pressed="false">
+              <span class="js-label">Follow</span>
+            </button>
+          </div>
+
+          <div class="suggest">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20cheerful%20woman%20traveller%20in%20a%20flower%20garden%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <div class="suggest__meta">
+              <div class="suggest__name">_Daisy_</div>
+              <div class="suggest__sub">Suggested for you</div>
+            </div>
+            <button class="btn btn--ghost btn--sm follow-btn js-toggle" type="button" data-toggle-kind="follow" data-label-on="Follow" data-label-off="Following" aria-pressed="false">
+              <span class="js-label">Follow</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <span class="card__title">Trending destinations</span>
+            <a class="card__link" href="explore.html">Explore</a>
+          </div>
+          <a class="trend" href="place.html">
+            <span class="trend__tag">#PuraUlunDanuBratan</span>
+            <span class="trend__count">12.4k posts · Bali, Indonesia</span>
+          </a>
+          <a class="trend" href="explore.html">
+            <span class="trend__tag">#KyotoInAutumn</span>
+            <span class="trend__count">9.8k posts · Japan</span>
+          </a>
+          <a class="trend" href="explore.html">
+            <span class="trend__tag">#RameshwaramBridge</span>
+            <span class="trend__count">4.1k posts · India</span>
+          </a>
+          <a class="trend" href="explore.html">
+            <span class="trend__tag">#SaharaNights</span>
+            <span class="trend__count">3.3k posts · Morocco</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <span class="card__title">Recent messages</span>
+            <a class="card__link" href="messages.html">Inbox</a>
+          </div>
+
+          <a class="rail-msg" href="messages.html">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20smiling%20young%20woman%20traveller%20wearing%20a%20sun%20hat%20outdoors%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <span class="rail-msg__meta">
+              <span class="rail-msg__name">TravelQueen</span>
+              <span class="rail-msg__sub">Sending the photos now · 2h</span>
+            </span>
+            <span class="rail-msg__badge" aria-label="2 unread messages">2</span>
+          </a>
+
+          <a class="rail-msg" href="messages.html">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=moody%20low%20key%20portrait%20of%20a%20solo%20male%20traveller%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <span class="rail-msg__meta">
+              <span class="rail-msg__name">_Solo_Man</span>
+              <span class="rail-msg__sub">Bring a fast lens · 5h</span>
+            </span>
+            <span class="rail-msg__dot" aria-hidden="true"></span>
+          </a>
+
+          <a class="rail-msg" href="messages.html">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=minimal%20dark%20moody%20portrait%20of%20a%20traveller%20silhouette%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <span class="rail-msg__meta">
+              <span class="rail-msg__name">Travel_Dairies</span>
+              <span class="rail-msg__sub">You: What lens did you use? · 1d</span>
+            </span>
+          </a>
+
+          <a class="rail-msg" href="messages.html">
+            <span class="avatar-ring"><img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20cheerful%20woman%20traveller%20in%20a%20flower%20garden%20square%20crop&image_size=square" alt="" width="40" height="40"></span>
+            <span class="rail-msg__meta">
+              <span class="rail-msg__name">_Daisy_</span>
+              <span class="rail-msg__sub">Saving you a seat · 2d</span>
+            </span>
+          </a>
+
+          <a class="btn btn--ghost btn--sm rail-msg__all" href="messages.html">Open messages</a>
+        </div>
+
+        <p class="footer-note">
+          About · Help · Privacy · Terms<br>
+          © 2026 TripFlow — a travel discovery demo.
+        </p>
+      </aside>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ Mobile bottom nav ============ -->
+<nav class="tabbar" aria-label="Primary mobile">
+  <ul>
+    <li><a href="index.html" aria-current="page" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a></li>
+    <li><a href="explore.html" aria-label="Explore"><svg aria-hidden="true"><use href="#i-search"/></svg></a></li>
+    <li><a href="#" aria-label="Create" data-toast="Trip composer is coming soon"><svg aria-hidden="true"><use href="#i-plus-square"/></svg></a></li>
+    <li><a href="#" aria-label="5 new notifications" data-toast="No new notifications"><svg aria-hidden="true"><use href="#i-heart"/></svg>
+      <span class="nav__badge" aria-hidden="true">5</span></a></li>
+    <li><a class="tabbar__me" href="#" aria-label="Your profile" data-toast="Your profile is coming soon">
+      <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20young%20person%20smiling%20in%20natural%20light%20square%20crop&image_size=square" alt="" width="26" height="26"></a></li>
+  </ul>
+</nav>
+
+<script src="js/app.js"></script>
+</body>
+</html>
