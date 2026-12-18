@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -98,9 +98,6 @@
         <svg aria-hidden="true"><use href="#i-heart"/></svg><span class="nav__label">Notifications</span>
         <span class="nav__badge" aria-label="5 new notifications">5</span>
       </a>
-      <button class="nav__item" type="button" data-toast="Trip composer is coming soon">
-        <svg aria-hidden="true"><use href="#i-plus-square"/></svg><span class="nav__label">Create</span>
-      </button>
       <a class="nav__item" href="login.html">
         <svg aria-hidden="true"><use href="#i-user"/></svg><span class="nav__label">Log in</span>
       </a>
@@ -137,9 +134,6 @@
         </button>
         <button class="icon-btn" type="button" data-toast="No new notifications" aria-label="Notifications">
           <svg aria-hidden="true"><use href="#i-heart"/></svg>
-        </button>
-        <button class="icon-btn" type="button" data-toast="Trip composer is coming soon" aria-label="Create a post">
-          <svg aria-hidden="true"><use href="#i-plus-square"/></svg>
         </button>
       </div>
     </header>
@@ -596,7 +590,6 @@
   <ul>
     <li><a href="index.html" aria-current="page" aria-label="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a></li>
     <li><a href="explore.html" aria-label="Explore"><svg aria-hidden="true"><use href="#i-search"/></svg></a></li>
-    <li><a href="#" aria-label="Create" data-toast="Trip composer is coming soon"><svg aria-hidden="true"><use href="#i-plus-square"/></svg></a></li>
     <li><a href="#" aria-label="5 new notifications" data-toast="No new notifications"><svg aria-hidden="true"><use href="#i-heart"/></svg>
       <span class="nav__badge" aria-hidden="true">5</span></a></li>
     <li><a class="tabbar__me" href="account.html" aria-label="Your account">
@@ -605,5 +598,6 @@
 </nav>
 
 <script src="js/app.js"></script>
+<script src="js/auth-nav.js"></script>
 </body>
 </html>

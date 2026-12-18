@@ -34,8 +34,15 @@
   var session = null;
   try { session = JSON.parse(localStorage.getItem("wandrly-session") || "null"); } catch (e) {}
   if (!session || !session.email) { window.location.replace("login.html"); return; }
-  document.getElementById("account-title").textContent = "Welcome, " + (session.name || "traveller");
-  document.getElementById("account-email").textContent = session.email;
+  if (session.isGuest) {
+    document.getElementById("account-title").textContent = "You're browsing as a Guest";
+    document.getElementById("account-email").textContent = "Create an account to save trips and follow creators.";
+    var exploreBtn = document.querySelector('a[href="index.html"].btn');
+    if (exploreBtn) exploreBtn.textContent = "Keep exploring";
+  } else {
+    document.getElementById("account-title").textContent = "Welcome, " + (session.name || "traveller");
+    document.getElementById("account-email").textContent = session.email;
+  }
 })();
 </script>
 </body>

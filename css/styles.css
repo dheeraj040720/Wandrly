@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
   Wandrly — Design System
    Palette source: "Design colors" audit (41 swatches, sorted by frequency).
    Type: Plus Jakarta Sans.
@@ -273,6 +273,18 @@ input, select, textarea { font: inherit; color: inherit; }
   font-weight: 500;
   transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
+/* Reset browser default button styles so <button class="nav__item"> looks
+   identical to <a class="nav__item"> at rest — no border, no UA background */
+button.nav__item {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
 .nav__item svg { width: 25px; height: 25px; flex: 0 0 25px; }
 .nav__item:hover { background: var(--surface-3); }
 .nav__item:active { transform: scale(0.97); }
@@ -313,6 +325,103 @@ input, select, textarea { font: inherit; color: inherit; }
 .nav__me span { display: none; font-weight: 600; }
 
 .main { min-width: 0; }
+
+/* Auth pages use a focused layout without the feed navigation shell. */
+.auth-page .app { grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
+.auth-page .sidebar,
+.auth-page .topbar,
+.auth-page .tabbar { display: none; }
+.auth-page { background: var(--bg); }
+.auth-page .auth {
+  width: min(100%, 1240px);
+  max-width: 1240px;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  padding: var(--s-4);
+}
+.auth-page .auth__card {
+  order: -1;
+  justify-content: center;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--s-7);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+  box-shadow: var(--sh-3);
+}
+.auth-page .auth__form-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.auth-page .auth__wordmark { display: inline-flex; align-items: center; gap: var(--s-3); color: var(--heading); font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.035em; }
+.auth-page .auth__wordmark > span:last-child span { color: var(--olive-dark); }
+.auth-page .auth__form-header p { color: var(--muted); font-size: var(--t-sm); text-align: right; }
+.auth-page .auth__form-header p a { color: var(--accent-ink); font-weight: 700; }
+.auth-page .auth__head { align-items: flex-start; text-align: left; }
+.auth-page .auth__title { font-size: var(--t-3xl); }
+.auth-page .auth__sub { font-size: var(--t-base); }
+.auth-page .auth__sub a,
+.auth-page .auth__switch a,
+.auth-page .auth__note a { color: var(--accent-ink); font-weight: 700; }
+.auth-page .auth__form { gap: var(--s-3); }
+.auth-page .field { gap: var(--s-1); }
+.auth-page .field label { color: var(--ink-2); font-size: var(--t-sm); letter-spacing: 0; text-transform: none; }
+.auth-page .field input,
+.auth-page .field select { height: 46px; color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
+.auth-page .field input::placeholder { color: var(--muted-2); }
+.auth-page .field input:hover,
+.auth-page .field select:hover { background: var(--surface-2); }
+.auth-page .field input:focus,
+.auth-page .field select:focus { background: var(--surface); border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-ring); }
+.auth-page .field__control > svg { color: var(--muted); }
+.auth-page .field__select-control select { appearance: none; padding-left: 42px; padding-right: 42px; }
+.auth-page .field__select-control .field__flag { position: absolute; left: 12px; z-index: 1; font-size: var(--t-lg); pointer-events: none; }
+.auth-page .field__select-control > svg { left: auto; right: 12px; width: 18px; height: 18px; pointer-events: none; }
+.auth-page .btn--primary { color: var(--on-brand); background: var(--navy); min-height: 48px; }
+.auth-page .btn--primary:hover { background: var(--navy-2); }
+.auth-page .btn--accent { color: var(--on-brand); background: var(--navy); min-height: 48px; }
+.auth-page .btn--accent:hover { background: var(--navy-2); box-shadow: var(--sh-2); }
+.auth-page .btn--social { min-height: 48px; color: var(--ink); background: transparent; border-color: var(--line-strong); }
+.auth-page .btn--social:hover { background: var(--surface-3); }
+.auth-page .auth__social { gap: var(--s-2); }
+.auth-page .auth__google-g { color: var(--navy); font-size: var(--t-lg); font-weight: 800; }
+.auth-page .auth__note { text-align: left; }
+.auth-page .auth__pitch {
+  justify-content: space-between;
+  gap: var(--s-5);
+  min-height: auto;
+  padding: var(--s-6);
+  color: var(--on-brand);
+  background: linear-gradient(145deg, var(--navy-deep) 4%, var(--olive) 57%, var(--lime) 100%);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  box-shadow: var(--sh-3);
+}
+.auth-page .auth__pitch::before,
+.auth-page .auth__pitch::after { position: absolute; content: ""; border: 1px solid var(--accent-ring); border-radius: var(--r-pill); }
+.auth-page .auth__pitch::before { width: 72px; height: 72px; top: 18%; right: 12%; }
+.auth-page .auth__pitch::after { width: 40px; height: 40px; bottom: 17%; left: 8%; }
+.auth-page .auth__artwork { display: grid; flex: 1; min-height: 260px; place-items: center; }
+.auth-page .auth__artwork svg { display: block; width: min(100%, 520px); height: auto; overflow: visible; }
+.auth-page .auth-art-route { fill: none; stroke: var(--accent-ring); stroke-width: 2; stroke-dasharray: 6 8; }
+.auth-page .auth-art-dot { fill: var(--lime); stroke: var(--navy); stroke-width: 3; }
+.auth-page .auth-art-photo > rect:first-child { fill: var(--navy-deep); stroke: var(--navy); stroke-width: 4; filter: drop-shadow(0 10px 8px var(--overlay)); }
+.auth-page .auth-art-photo-image--one { fill: var(--sky); }
+.auth-page .auth-art-photo-image--two { fill: var(--periwinkle); }
+.auth-page .auth-art-sun { fill: var(--lime); }
+.auth-page .auth-art-mountain { fill: var(--olive); }
+.auth-page .auth-art-coast { fill: var(--navy-2); }
+.auth-page .auth-art-caption { fill: var(--muted-2); }
+.auth-page .auth-art-pin path { fill: var(--lime); stroke: var(--navy-deep); stroke-width: 3; }
+.auth-page .auth-art-pin circle { fill: var(--navy-deep); }
+.auth-page .auth-art-orbit { fill: none; stroke: var(--accent-ring); }
+.auth-page .auth-art-spark { fill: var(--lime); }
+.auth-page .auth__pitch-copy { position: relative; z-index: 1; display: grid; gap: var(--s-3); text-align: center; }
+.auth-page .auth__pitch-title { max-width: 22ch; margin-inline: auto; color: var(--navy-deep); font-size: var(--t-2xl); }
+.auth-page .auth__pitch-text { max-width: 38ch; margin-inline: auto; color: var(--navy-deep); }
+.auth-page .auth__carousel-dots { display: flex; justify-content: center; gap: var(--s-2); margin-top: var(--s-1); }
+.auth-page .auth__carousel-dots span { width: var(--s-2); height: var(--s-2); border-radius: var(--r-pill); background: var(--on-brand); opacity: 0.65; }
+.auth-page .auth__carousel-dots span.is-active { width: var(--s-5); background: var(--navy); opacity: 1; }
 
 /* Topbar */
 .topbar {
@@ -1593,8 +1702,57 @@ input, select, textarea { font: inherit; color: inherit; }
   .auth__pitch { min-height: 260px; padding: var(--s-6); }
   .auth__mark { left: var(--s-6); top: var(--s-6); }
   .auth__pitch-title { font-size: var(--t-2xl); }
+  .auth-page .auth { max-width: 560px; grid-template-columns: 1fr; align-items: center; }
+  .auth-page .auth__pitch { display: none; }
+  .auth-page .auth__card { width: 100%; }
 }
 @media (max-width: 480px) {
   .auth { padding: var(--s-5) var(--s-4) 96px; }
   .auth__card { padding: var(--s-6) var(--s-4); }
 }
+
+/* ── Auth-nav: Sign out button ──────────────────────────────────────────────
+   The button inherits .nav__item layout (size, padding, gap, font).
+   At rest it looks identical to any other nav entry — no special treatment.
+   On hover it uses a soft red tint to signal the action is destructive
+   (Nielsen heuristic 5 — error prevention via affordance).                  */
+.nav__signout {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--t-base);
+}
+/* Override the generic nav__item hover so there is NO box highlight */
+.nav__signout:hover {
+  background: rgba(186, 26, 26, 0.09);
+  color: var(--like);
+}
+.nav__signout:hover svg { color: var(--like); }
+.nav__signout:active { transform: scale(0.97); }
+.nav__signout:disabled { opacity: 0.55; cursor: not-allowed; }
+
+[data-theme="dark"] .nav__signout:hover {
+  background: rgba(255, 107, 107, 0.11);
+  color: #ff6b6b;
+}
+[data-theme="dark"] .nav__signout:hover svg { color: #ff6b6b; }
+
+/* Mobile tabbar sign-out */
+.tabbar__signout {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+}
+.tabbar__signout:hover svg,
+.tabbar__signout:active svg { color: var(--like); }
