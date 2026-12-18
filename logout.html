@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Signed out — Wandrly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("tripflow-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#logout-main">Skip to content</a>
+<main class="auth" id="logout-main">
+  <section class="auth__pitch" aria-label="Wandrly travel stories">
+    <a class="auth__mark" href="index.html" aria-label="Wandrly home"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>Wandr<em>ly</em></a>
+    <h1 class="auth__pitch-title">There is always another place to discover.</h1>
+    <p class="auth__pitch-text">Thanks for travelling with Wandrly. Your next story will be here when you return.</p>
+  </section>
+  <section class="auth__card" aria-labelledby="logout-title">
+    <div class="auth__head">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <h2 class="auth__title" id="logout-title">You’re signed out</h2>
+      <p class="auth__sub">Your local preview session has ended.</p>
+    </div>
+    <a class="btn btn--primary btn--block" href="login.html">Sign in again</a>
+    <a class="btn btn--outline btn--block" href="index.html">Back to Wandrly</a>
+  </section>
+</main>
+<script>try{localStorage.removeItem("wandrly-session");}catch(e){}</script>
+</body>
+</html>
