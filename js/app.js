@@ -325,6 +325,31 @@
     });
   }
 
+  /* ---------- Theme toggle (light / dark) ---------- */
+  var themeButtons = $$(".theme-toggle");
+  if (themeButtons.length) {
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    var syncTheme = function (theme) {
+      var dark = theme === "dark";
+      themeButtons.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+        btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      });
+      if (themeMeta) themeMeta.setAttribute("content", dark ? "#0a0e1e" : "#ffffff");
+    };
+    syncTheme(document.documentElement.getAttribute("data-theme"));
+
+    themeButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("tripflow-theme", next); } catch (e) {}
+        syncTheme(next);
+        toast(next === "dark" ? "Dark theme on" : "Light theme on");
+      });
+    });
+  }
+
   /* ---------- "See all" / placeholder links ---------- */
   $$("[data-toast]").forEach(function (el) {
     el.addEventListener("click", function (e) {

@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("tripflow-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -61,6 +62,15 @@
     <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/>
     </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -91,8 +101,8 @@
       <button class="nav__item" type="button" data-toast="Trip composer is coming soon">
         <svg aria-hidden="true"><use href="#i-plus-square"/></svg><span class="nav__label">Create</span>
       </button>
-      <a class="nav__item" href="place.html">
-        <svg aria-hidden="true"><use href="#i-menu"/></svg><span class="nav__label">Places</span>
+      <a class="nav__item" href="login.html">
+        <svg aria-hidden="true"><use href="#i-user"/></svg><span class="nav__label">Log in</span>
       </a>
     </nav>
 
@@ -121,6 +131,10 @@
       </form>
 
       <div class="topbar__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
         <button class="icon-btn" type="button" data-toast="No new notifications" aria-label="Notifications">
           <svg aria-hidden="true"><use href="#i-heart"/></svg>
         </button>
@@ -239,8 +253,8 @@
           </header>
 
           <div class="post__media">
-            <img src="userimages/Instagram%20post%20-%203.png"
-                 alt="The tiered meru tower of Pura Ulun Danu Beratan glowing at dusk and mirrored in the still lake beneath a starry sky." width="630" height="788">
+            <img src="userimages/aron-visuals-ycyLUcEoalE-unsplash.jpg"
+                 alt="The tiered meru tower of Pura Ulun Danu Beratan silhouetted at dusk and mirrored in the still lake beneath a starry sky." width="630" height="788">
             <span class="media__badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>Bedugul, Bali</span>
             <span class="media__like-burst" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
             <button class="icon-btn media__save save-btn js-toggle" type="button" data-toggle-kind="save" aria-pressed="false" aria-label="Save post">
