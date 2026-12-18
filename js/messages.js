@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TripFlow — Messages (Instagram-style direct messages)
+  Wandrly — Messages (Instagram-style direct messages)
    Data-driven inbox + conversation view. Degrades to an empty state.
    ========================================================================== */
 (function () {

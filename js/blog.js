@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TripFlow — Destination blog ("story") page
+  Wandrly — Destination blog ("story") page
    Renders a per-place article from blog.html?place=<slug>.
    Structure mirrors place.html: gallery, title, rating, about,
    things to do, transport & directions, location map, community.
@@ -195,7 +195,7 @@
     "travel-journal": {
       name: "Travel Journal",
       title: "Travel Journal: Notes From the Road",
-      location: "Collected by the TripFlow community",
+      location: "Collected by the Wandrly community",
       region: "World", area: "Community",
       rating: 4.5, reviews: "1,980",
       shots: [
@@ -395,7 +395,7 @@
 
   /* ---------- render ---------- */
   function render(p) {
-    document.title = p.title + " | TripFlow";
+    document.title = p.title + " | Wandrly";
 
     var html = "";
 

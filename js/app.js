@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TripFlow — interactions
+  Wandrly — interactions
    Small, dependency-free progressive enhancements. The pages work without it.
    ========================================================================== */
 (function () {
